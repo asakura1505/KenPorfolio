@@ -297,7 +297,7 @@ body::before {
   /* ---------- PROJECTS ---------- */
   .projects-list{ display:flex; flex-direction:column; }
   .project-row{
-    display:grid; grid-template-columns: 90px 1fr 240px 130px;
+    display:grid; grid-template-columns: 44px 236px minmax(0, 1fr) 210px;
     align-items:center; gap:24px;
     padding:28px 4px;
     border-bottom:1px solid var(--line);
@@ -306,11 +306,52 @@ body::before {
   .project-row:first-child{ border-top:1px solid var(--line); }
   .project-row:hover{ background: rgba(53,230,216,0.03); }
   .project-num{ font-family:var(--font-mono); color:var(--text-faint); font-size:13px; }
+  .project-thumb{
+    position:relative; display:block; width:100%;
+    border:1px solid var(--line-strong); border-radius:10px;
+    overflow:hidden; background:var(--panel);
+    text-align:left;
+    transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .project-thumb img{
+    display:block; width:100%; height:auto;
+    aspect-ratio:16 / 10; object-fit:cover; object-position:top center;
+    transition:transform .35s ease, filter .25s ease;
+  }
+  .project-thumb:hover,
+  .project-thumb:focus-visible{
+    border-color:var(--cyan);
+    transform:translateY(-2px);
+    box-shadow:0 14px 34px -18px rgba(53,230,216,0.6);
+  }
+  .project-thumb:hover img{ transform:scale(1.04); filter:brightness(1.06); }
+  .project-thumb-badge{
+    position:absolute; left:10px; bottom:10px; z-index:2;
+    padding:4px 8px; border-radius:5px;
+    background:rgba(6,7,10,0.84); border:1px solid var(--line-strong);
+    color:var(--text); font-family:var(--font-mono); font-size:10px; letter-spacing:0.06em;
+    pointer-events:none;
+  }
+  .project-thumb-zoom{
+    position:absolute; right:10px; bottom:10px; z-index:2;
+    padding:4px 8px; border-radius:5px;
+    background:rgba(53,230,216,0.92); color:#04211d;
+    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.05em;
+    opacity:0; transform:translateY(4px);
+    transition:opacity .2s ease, transform .2s ease;
+    pointer-events:none;
+  }
+  .project-thumb:hover .project-thumb-zoom,
+  .project-thumb:focus-visible .project-thumb-zoom{
+    opacity:1; transform:translateY(0);
+  }
+  .project-main{ min-width:0; }
   .project-main h3{ font-size:20px; font-weight:600; margin-bottom:6px; }
-  .project-main p{ color:var(--text-dim); font-size:13.5px; max-width:52ch; }
-  .project-stack{ display:flex; gap:8px; flex-wrap:wrap; }
+  .project-main p{ color:var(--text-dim); font-size:13.5px; max-width:52ch; line-height:1.65; }
+  .project-meta{ display:flex; flex-direction:column; align-items:flex-end; gap:14px; }
+  .project-stack{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
   .project-stack span{ font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); border:1px solid var(--line); padding:4px 9px; border-radius:5px; }
-  .project-link{ justify-self:end; font-family:var(--font-mono); font-size:12px; color:var(--cyan); display:flex; align-items:center; gap:6px; }
+  .project-link{ font-family:var(--font-mono); font-size:12px; color:var(--cyan); display:inline-flex; align-items:center; gap:6px; }
   .project-link .arrow{ transition:transform .18s; }
   .project-row:hover .project-link .arrow{ transform:translate(3px,-3px); }
 
@@ -324,6 +365,9 @@ body::before {
 
 .graphic-tile {
   position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
   overflow: hidden;
   height: 300px;
   border: 1px solid var(--line);
@@ -362,61 +406,96 @@ body::before {
 
 /* ---------- LIGHTBOX ---------- */
 .graphic-lightbox {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(3, 4, 6, 0.94);
-  backdrop-filter: blur(8px);
+  border: none;
+  padding: 0;
+  margin: auto;
+  max-width: min(94vw, 1120px);
+  max-height: 92dvh;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.graphic-lightbox[open] {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px;
-  z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.graphic-lightbox.active {
-  opacity: 1;
-  visibility: visible;
+.graphic-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+.graphic-lightbox::backdrop {
+  background: rgba(3, 4, 6, 0.92);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.lightbox-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lightbox-title {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-inline-start: auto;
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
 }
 
 .graphic-lightbox img {
   display: block;
-  max-width: 92vw;
-  max-height: 90vh;
+  max-width: min(88vw, 1060px);
+  max-height: 76dvh;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 8px;
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
-  transform: scale(0.92);
-  transition: transform 0.25s ease;
-}
-
-.graphic-lightbox.active img {
-  transform: scale(1);
+  background: var(--bg-soft);
 }
 
 .graphic-close {
-  position: absolute;
-  top: 24px;
-  right: 30px;
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   display: flex;
   justify-content: center;
   align-items: center;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
-  font-size: 30px;
+  font-size: 24px;
   line-height: 1;
   cursor: pointer;
-  z-index: 2;
+  flex-shrink: 0;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
@@ -502,8 +581,10 @@ body::before {
     .graphics-grid{ grid-template-columns:repeat(2,1fr); }
     .stats-grid{ grid-template-columns:repeat(2,1fr); row-gap:36px; }
     .stat:nth-child(3){ border-left:none; padding-left:0; }
-    .project-row{ grid-template-columns:1fr; gap:10px; }
-    .project-link{ justify-self:start; }
+    .project-row{ grid-template-columns:1fr; gap:16px; }
+    .project-thumb{ max-width:360px; }
+    .project-meta{ align-items:flex-start; }
+    .project-stack{ justify-content:flex-start; }
   }
   @media (max-width: 760px){
     .nav-links{ display:none; }
@@ -511,6 +592,8 @@ body::before {
     .wrap{ padding:0 20px; }
     .stats-grid{ grid-template-columns:1fr; }
     .stat{ border-left:none; padding-left:0; }
+    .graphics-grid{ grid-template-columns:1fr; }
+    .project-thumb{ max-width:100%; }
   }
 
   /* ---------- CONTACT FORM MODAL ---------- */

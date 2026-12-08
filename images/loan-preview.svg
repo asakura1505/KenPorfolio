@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Loan and Scholarship Processing System UI wireframe preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1018"/>
+      <stop offset="100%" stop-color="#0f1724"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#35e6d8"/>
+      <stop offset="100%" stop-color="#b98bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="132" height="400" fill="#090d14"/>
+  <line x1="132" y1="0" x2="132" y2="400" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="20" y="24" width="68" height="12" rx="4" fill="url(#accent)"/>
+  <rect x="20" y="64" width="92" height="24" rx="6" fill="#35e6d8" fill-opacity="0.16" stroke="#35e6d8" stroke-opacity="0.4"/>
+  <rect x="20" y="100" width="84" height="10" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+  <rect x="20" y="124" width="76" height="10" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  <rect x="20" y="148" width="88" height="10" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  <rect x="20" y="172" width="72" height="10" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  <!-- Top Header -->
+  <rect x="156" y="22" width="190" height="14" rx="4" fill="#eef1f5" fill-opacity="0.85"/>
+  <rect x="156" y="44" width="130" height="8" rx="3" fill="#8b93a1" fill-opacity="0.5"/>
+  <rect x="520" y="22" width="96" height="26" rx="13" fill="#35e6d8"/>
+  <!-- KPI Cards -->
+  <rect x="156" y="72" width="142" height="66" rx="10" fill="#121824" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="172" y="88" width="54" height="8" rx="3" fill="#8b93a1" fill-opacity="0.55"/>
+  <rect x="172" y="106" width="64" height="18" rx="4" fill="#35e6d8" fill-opacity="0.9"/>
+
+  <rect x="314" y="72" width="142" height="66" rx="10" fill="#121824" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="330" y="88" width="66" height="8" rx="3" fill="#8b93a1" fill-opacity="0.55"/>
+  <rect x="330" y="106" width="58" height="18" rx="4" fill="#6ee7a0" fill-opacity="0.9"/>
+
+  <rect x="472" y="72" width="144" height="66" rx="10" fill="#121824" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="488" y="88" width="60" height="8" rx="3" fill="#8b93a1" fill-opacity="0.55"/>
+  <rect x="488" y="106" width="52" height="18" rx="4" fill="#ffb454" fill-opacity="0.9"/>
+  <!-- Application Queue Table -->
+  <rect x="156" y="156" width="460" height="218" rx="12" fill="#121824" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="176" y="176" width="130" height="10" rx="3" fill="#eef1f5" fill-opacity="0.75"/>
+  <line x1="156" y1="200" x2="616" y2="200" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- Rows -->
+  <rect x="176" y="216" width="96" height="10" rx="3" fill="#eef1f5" fill-opacity="0.65"/>
+  <rect x="304" y="216" width="110" height="10" rx="3" fill="#8b93a1" fill-opacity="0.45"/>
+  <rect x="444" y="212" width="72" height="18" rx="9" fill="#6ee7a0" fill-opacity="0.2" stroke="#6ee7a0" stroke-opacity="0.5"/>
+  <rect x="540" y="214" width="56" height="14" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  <line x1="176" y1="244" x2="596" y2="244" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <rect x="176" y="260" width="88" height="10" rx="3" fill="#eef1f5" fill-opacity="0.65"/>
+  <rect x="304" y="260" width="124" height="10" rx="3" fill="#8b93a1" fill-opacity="0.45"/>
+  <rect x="444" y="256" width="72" height="18" rx="9" fill="#ffb454" fill-opacity="0.2" stroke="#ffb454" stroke-opacity="0.5"/>
+  <rect x="540" y="258" width="56" height="14" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  <line x1="176" y1="288" x2="596" y2="288" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <rect x="176" y="304" width="104" height="10" rx="3" fill="#eef1f5" fill-opacity="0.65"/>
+  <rect x="304" y="304" width="98" height="10" rx="3" fill="#8b93a1" fill-opacity="0.45"/>
+  <rect x="444" y="300" width="72" height="18" rx="9" fill="#35e6d8" fill-opacity="0.2" stroke="#35e6d8" stroke-opacity="0.5"/>
+  <rect x="540" y="302" width="56" height="14" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  <line x1="176" y1="332" x2="596" y2="332" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <rect x="176" y="346" width="92" height="10" rx="3" fill="#eef1f5" fill-opacity="0.55"/>
+  <rect x="304" y="346" width="114" height="10" rx="3" fill="#8b93a1" fill-opacity="0.4"/>
+  <rect x="444" y="342" width="72" height="18" rx="9" fill="#b98bff" fill-opacity="0.2" stroke="#b98bff" stroke-opacity="0.5"/>
+  <rect x="540" y="344" width="56" height="14" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+</svg>

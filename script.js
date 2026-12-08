@@ -30,7 +30,7 @@
 
   const responses = {
     skill: "This portfolio's owner works across front-end engineering (HTML5, CSS3, JavaScript), UI/UX design, and graphic art & branding — see the Skills section for details.",
-    project: "There are four featured projects: an editorial portfolio framework, a component UI kit, a brand identity system, and an analytics dashboard. Check the Projects section for case links.",
+    project: "There are five featured projects: TRAXIS (a live tractor dispatch & ESP32 IoT-GPS telemetry web app), an RFID Attendance Automation System, a Loan & Scholarship Processing System, a Barangay CCTV Monitoring System, and Graphic Design & Visual Branding. Click any project preview photo to inspect it, or use its link.",
     contact: "You can reach out via the Email Me button in the Contact section, or use the links in the footer.",
     education: "B.S. Information Technology at Davao del Sur State College, plus ongoing self-directed study in UI/UX and visual design.",
     default: "Good question — take a look through About, Skills, Projects, Graphics, and Education for the full picture, or ask me something more specific."
@@ -81,69 +81,76 @@
 
 
   // =================================
-// GRAPHIC IMAGE LIGHTBOX
+// PROJECT & GRAPHIC PREVIEW LIGHTBOX
 // =================================
 
-const graphicImages = document.querySelectorAll('.graphic-tile img');
+const previewTriggers = document.querySelectorAll('.project-thumb, .graphic-tile');
 const graphicLightbox = document.getElementById('graphicLightbox');
 const expandedGraphic = document.getElementById('expandedGraphic');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxLink = document.getElementById('lightboxLink');
 const graphicClose = document.getElementById('graphicClose');
 
+function openPreviewLightbox(trigger) {
+  const img = trigger.querySelector('img');
+  const src = trigger.dataset.previewSrc || (img ? img.src : '');
+  const title = trigger.dataset.previewTitle || (img ? img.alt : 'Preview');
+  const link = trigger.dataset.previewLink || '';
 
-// Open graphic
-graphicImages.forEach(image => {
+  expandedGraphic.src = src;
+  expandedGraphic.alt = img ? img.alt : title;
+  lightboxTitle.textContent = title;
 
-  image.addEventListener('click', () => {
+  if (link) {
+    lightboxLink.href = link;
+    if (link.startsWith('#')) {
+      lightboxLink.removeAttribute('target');
+      lightboxLink.removeAttribute('rel');
+      lightboxLink.innerHTML = 'VIEW SECTION <span class="arrow">↗</span>';
+    } else {
+      lightboxLink.target = '_blank';
+      lightboxLink.rel = 'noopener noreferrer';
+      lightboxLink.innerHTML = 'OPEN LIVE / CASE <span class="arrow">↗</span>';
+    }
+    lightboxLink.hidden = false;
+  } else {
+    lightboxLink.hidden = true;
+    lightboxLink.removeAttribute('href');
+  }
 
-    expandedGraphic.src = image.src;
-    expandedGraphic.alt = image.alt;
+  graphicLightbox.showModal();
+}
 
-    graphicLightbox.classList.add('active');
-
-    // Prevent page scrolling while image is open
-    document.body.style.overflow = 'hidden';
-
-  });
-
+previewTriggers.forEach(trigger => {
+  trigger.addEventListener('click', () => openPreviewLightbox(trigger));
 });
 
-
-// Close button
 graphicClose.addEventListener('click', () => {
-
-  graphicLightbox.classList.remove('active');
-
-  document.body.style.overflow = '';
-
+  graphicLightbox.close();
 });
 
-
-// Close when clicking the dark background
-graphicLightbox.addEventListener('click', (event) => {
-
-  if (event.target === graphicLightbox) {
-
-    graphicLightbox.classList.remove('active');
-
-    document.body.style.overflow = '';
-
+lightboxLink.addEventListener('click', () => {
+  if (lightboxLink.getAttribute('href')?.startsWith('#')) {
+    graphicLightbox.close();
   }
-
 });
 
-
-// Close with ESC key
-document.addEventListener('keydown', (event) => {
-
-  if (event.key === 'Escape') {
-
-    graphicLightbox.classList.remove('active');
-
-    document.body.style.overflow = '';
-
-  }
-
-});
+// Light-dismiss fallback for browsers without native dialog closedby="any"
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const isOutsideDialog = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  graphicLightbox.addEventListener('pointerdown', (e) => {
+    pressedOutside = isOutsideDialog(e, graphicLightbox);
+  });
+  graphicLightbox.addEventListener('pointerup', (e) => {
+    if (pressedOutside && isOutsideDialog(e, graphicLightbox)) {
+      graphicLightbox.close();
+    }
+  });
+}
 
 
 // =================================
